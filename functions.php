@@ -4,6 +4,10 @@
  * Obsługuje format: Channel, Date, Name, URL, Image, Message ID
  */
 
+// umask 0002: nowe pliki = 664 (rw-rw-r--), katalogi = 775 (rwxrwxr-x)
+// Dzięki temu zarówno właściciel jak i grupa www-data mogą pisać do plików.
+umask(0002);
+
 /* =========================
    LOAD LINKS (links.txt)
    Format bot.py:
