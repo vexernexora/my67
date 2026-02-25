@@ -11,6 +11,9 @@ function sc_get_store_dir(): string {
     $scDir = $dataDir . '/second_chance';
     if (!is_dir($scDir)) {
         @mkdir($scDir, 0775, true);
+        // SGID: nowe pliki w katalogu dziedziczą grupę www-data
+        @chmod($dataDir, 02775);
+        @chmod($scDir, 02775);
     }
     if (is_dir($scDir) && is_writable($scDir)) return $scDir;
 
@@ -21,6 +24,7 @@ function sc_get_store_dir(): string {
     $tmp = rtrim(sys_get_temp_dir(), '/\\') . '/gess_second_chance';
     if (!is_dir($tmp)) {
         @mkdir($tmp, 0775, true);
+        @chmod($tmp, 02775);
     }
     return $tmp;
 }
@@ -89,6 +93,9 @@ function sc_write_json_atomic(string $file, array $data): bool {
 
     $ok = @file_put_contents($tmp, $payload, LOCK_EX);
     if ($ok === false) return false;
+
+    // Jawnie 664: rename zachowuje uprawnienia tmp, więc ustawiamy przed rename
+    @chmod($tmp, 0664);
 
     if (file_exists($file)) {
         @unlink($file);
