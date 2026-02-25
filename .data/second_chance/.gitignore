@@ -1,0 +1,5 @@
+# Ignore all runtime data files
+*
+# Keep the gitkeep marker
+!.gitignore
+!.gitkeep
