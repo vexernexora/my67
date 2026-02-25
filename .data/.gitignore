@@ -1,0 +1,8 @@
+# Ignore everything in this directory
+*
+# Except the directory structure files
+!.gitignore
+!.gitkeep
+!second_chance/
+!second_chance/.gitkeep
+!second_chance/.gitignore

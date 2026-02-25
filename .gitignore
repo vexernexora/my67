@@ -1,0 +1,18 @@
+# User data files - not tracked in git
+accepted.txt
+rejected.txt
+skipped.txt
+links.txt
+daily_stats.json
+last_action.json
+last_action.txt
+
+# Second Chance store - not tracked in git
+.data/second_chance/sc_state.json
+.data/second_chance/sc_state.json.tmp
+.data/second_chance/sc_log.jsonl
+.data/second_chance/sc_lock
+
+# Keep directory structure
+!.data/.gitkeep
+!.data/second_chance/.gitkeep
